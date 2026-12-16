@@ -1,0 +1,107 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | SmartSQL</title>
+
+    <link rel="stylesheet" href="{% static 'generator/css/dashboard.css' %}">
+
+    <style>
+        .settings-container {
+            padding: 35px;
+            max-width: 850px;
+        }
+
+        .settings-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 25px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .settings-card label {
+            display: block;
+            margin: 16px 0 7px;
+            font-weight: 600;
+        }
+
+        .settings-card input,
+        .settings-card select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            box-sizing: border-box;
+        }
+
+        .settings-card button {
+            margin-top: 20px;
+            padding: 12px 22px;
+            border: none;
+            border-radius: 7px;
+            background: #635bff;
+            color: white;
+            cursor: pointer;
+        }
+
+        .back-link {
+            color: #635bff;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="settings-container">
+
+    <a href="{% url 'generator_dashboard' %}" class="back-link">
+        ← Back to Dashboard
+    </a>
+
+    <h1>Settings</h1>
+    <p>Manage your SQL Generator preferences.</p>
+
+    <div class="settings-card">
+
+        <h2>Account Information</h2>
+
+        <label>Username</label>
+        <input type="text" value="{{ request.user.username }}" readonly>
+
+        <label>Email</label>
+        <input type="email" value="{{ request.user.email }}" readonly>
+
+    </div>
+
+    <div class="settings-card">
+
+        <h2>AI Configuration</h2>
+
+        <label>AI Provider</label>
+        <input type="text" value="Ollama (Local AI)" readonly>
+
+        <label>AI Model</label>
+        <input type="text" value="Qwen 2.5 3B" readonly>
+
+        <p>Your application currently uses a locally running Ollama model.</p>
+
+    </div>
+
+    <div class="settings-card">
+
+        <h2>Database Configuration</h2>
+
+        <p>Database connection settings will be added in the next step.</p>
+
+    </div>
+
+</div>
+
+</body>
+</html>

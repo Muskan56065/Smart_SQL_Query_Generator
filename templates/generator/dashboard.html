@@ -1,0 +1,274 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SmartSQL - AI SQL Query Generator</title>
+
+    <link rel="stylesheet" href="{% static 'generator/css/dashboard.css' %}">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">S</div>
+            <h2>SmartSQL</h2>
+        </div>
+
+        <nav class="navigation">
+
+            <a href="{% url 'generator_dashboard' %}" class="nav-link active">
+                Dashboard
+            </a>
+
+            <a href="{% url 'query_history' %}" class="nav-link">
+                Query History
+            </a>
+
+            <a href="{% url 'generator_settings' %}" class="nav-link">
+                Settings
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="user-info">
+
+                <div class="avatar">
+                    {{ request.user.username|first|upper }}
+                </div>
+
+                <div>
+                    <strong>{{ request.user.username }}</strong>
+                    <small>Personal Workspace</small>
+                </div>
+
+            </div>
+
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="logout-btn">
+                    Logout
+                </button>
+            </form>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+
+            <div>
+                <h3>Dashboard</h3>
+                <p>AI-powered SQL workspace</p>
+            </div>
+
+            <div class="status">
+                Ready to generate
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME SECTION -->
+        <section class="welcome-section">
+
+            <span class="eyebrow">
+                YOUR SQL ASSISTANT
+            </span>
+
+            <h1>Turn your questions into SQL.</h1>
+
+            <p>
+                Describe what you want to do with your database
+                using simple English.
+            </p>
+
+        </section>
+
+
+        <!-- SQL GENERATOR -->
+        <section class="generator-card">
+
+            <div class="card-heading">
+
+                <div>
+                    <h2>Generate SQL Query</h2>
+                    <p>Write your question in simple English.</p>
+                </div>
+
+                <span class="ai-badge">
+                    AI POWERED
+                </span>
+
+            </div>
+
+
+            <form id="sqlForm" method="POST">
+
+                {% csrf_token %}
+
+                <label for="question">
+                    Your question
+                </label>
+
+                <textarea
+                    id="question"
+                    name="question"
+                    maxlength="1000"
+                    placeholder="Example: Find the top 5 employees with the highest salary..."
+                    required
+                >{{ question }}</textarea>
+
+
+                <div class="input-footer">
+
+                    <span id="charCount">
+                        0 / 1000 characters
+                    </span>
+
+                    <span>
+                        Use clear and specific questions
+                    </span>
+
+                </div>
+
+
+                <!-- EXAMPLE QUESTIONS -->
+                <div class="examples">
+
+                    <p>Try an example:</p>
+
+                    <button
+                        type="button"
+                        class="example-btn"
+                        data-question="Show all employees"
+                    >
+                        Show all employees
+                    </button>
+
+                    <button
+                        type="button"
+                        class="example-btn"
+                        data-question="Find the top 5 highest-paid employees"
+                    >
+                        Top 5 salaries
+                    </button>
+
+                    <button
+                        type="button"
+                        class="example-btn"
+                        data-question="Count employees in each department"
+                    >
+                        Department count
+                    </button>
+
+                    <button
+                        type="button"
+                        class="example-btn"
+                        data-question="Find duplicate records while keeping the latest record"
+                    >
+                        Find duplicates
+                    </button>
+
+                    <button
+                        type="button"
+                        class="example-btn"
+                        data-question="Calculate monthly sales growth using LAG"
+                    >
+                        Monthly sales growth
+                    </button>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    id="generateBtn"
+                    class="generate-btn"
+                >
+                    Generate SQL
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- GENERATED SQL RESULT -->
+        <section class="result-card">
+
+            <div class="result-heading">
+
+                <div>
+                    <h2>Generated SQL</h2>
+                    <p>Your AI-generated SQL query appears here.</p>
+                </div>
+
+                <button
+                    type="button"
+                    id="copyBtn"
+                    class="copy-btn"
+                    {% if not generated_sql %}disabled{% endif %}
+                >
+                    Copy SQL
+                </button>
+
+            </div>
+
+
+            {% if error_message %}
+
+                <div class="error-message">
+                    {{ error_message }}
+                </div>
+
+            {% endif %}
+
+
+            <pre id="sqlOutput"><code>{% if generated_sql %}{{ generated_sql }}{% else %}Your SQL query will appear here...{% endif %}</code></pre>
+
+
+            <div class="result-footer">
+
+                <span>SQL Preview</span>
+
+                <span>
+                    {% if generated_sql %}
+                        SQL generated successfully
+                    {% else %}
+                        Waiting for your question
+                    {% endif %}
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+            SmartSQL Query Generator | Built with Django and Ollama AI
+        </footer>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="{% static 'generator/js/dashboard.js' %}"></script>
+
+</body>
+</html>

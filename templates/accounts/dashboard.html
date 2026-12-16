@@ -1,0 +1,43 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | Smart SQL Generator</title>
+
+    <link rel="stylesheet"
+          href="{% static 'accounts/auth.css' %}">
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <h1>Welcome, {{ request.user.username }}!</h1>
+
+        <p>
+            Welcome to your AI-Powered SQL Query Generator.
+        </p>
+
+        <p>
+            Your account login was successful.
+        </p>
+
+        <form method="POST" action="{% url 'logout' %}">
+            {% csrf_token %}
+
+            <button type="submit">
+                Logout
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+</html>

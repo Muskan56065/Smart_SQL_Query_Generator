@@ -1,0 +1,104 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Query History | SmartSQL</title>
+
+    <link rel="stylesheet" href="{% static 'generator/css/dashboard.css' %}">
+
+    <style>
+        .history-container {
+            padding: 35px;
+        }
+
+        .history-card {
+            background: white;
+            padding: 22px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .history-card pre {
+            background: #111827;
+            color: #fff;
+            padding: 18px;
+            border-radius: 8px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+        }
+
+        .history-date {
+            color: #888;
+            font-size: 13px;
+        }
+
+        .empty-history {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #635bff;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="history-container">
+
+    <a href="{% url 'generator_dashboard' %}" class="back-link">
+        ← Back to Dashboard
+    </a>
+
+    <h1>Query History</h1>
+    <p>View your previously generated SQL queries.</p>
+
+    {% if history %}
+
+        {% for item in history %}
+
+            <div class="history-card">
+
+                <h3>{{ item.question }}</h3>
+
+                <p class="history-date">
+                    {{ item.created_at|date:"d M Y, h:i A" }}
+                </p>
+
+                <h4>Generated SQL</h4>
+
+                <pre>{{ item.generated_sql }}</pre>
+
+                {% if item.explanation %}
+                    <h4>Explanation</h4>
+                    <p>{{ item.explanation }}</p>
+                {% endif %}
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty-history">
+            <h3>No Query History Yet</h3>
+            <p>Your generated SQL queries will appear here.</p>
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

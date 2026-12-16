@@ -1,0 +1,224 @@
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Page background */
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #101b3d, #263d79, #4059a5);
+    min-height: 100vh;
+    color: #1e293b;
+}
+
+/* Authentication page */
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 20px;
+}
+
+/* Main card */
+.auth-card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 460px;
+    padding: 38px 40px;
+    border-radius: 18px;
+    box-shadow: 0 20px 55px rgba(0, 0, 0, 0.25);
+}
+
+/* Heading */
+.auth-card h1 {
+    text-align: center;
+    font-size: 30px;
+    font-weight: 700;
+    color: #172554;
+    margin-bottom: 10px;
+    letter-spacing: -0.5px;
+}
+
+.subtitle {
+    text-align: center;
+    font-size: 14px;
+    color: #64748b;
+    margin-bottom: 30px;
+}
+
+/* Form spacing */
+.auth-card form p {
+    margin-bottom: 19px;
+}
+
+/* Labels */
+.auth-card label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 8px;
+}
+
+/* Input fields */
+.auth-card input {
+    width: 100%;
+    height: 46px;
+    padding: 0 13px;
+    border: 1px solid #dbe2ee;
+    border-radius: 8px;
+    background: #f8fafc;
+    font-size: 14px;
+    color: #1e293b;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+.auth-card input:focus {
+    border-color: #4059a5;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(64, 89, 165, 0.12);
+}
+
+/* Django password help text */
+.auth-card .helptext,
+.auth-card ul {
+    display: block;
+    font-size: 12px;
+    color: #64748b;
+    line-height: 1.6;
+    margin-top: 8px;
+    padding-left: 18px;
+}
+
+/* Error messages */
+.auth-card .errorlist {
+    color: #dc2626;
+    font-size: 13px;
+    margin: 7px 0;
+    padding-left: 18px;
+}
+
+.error-message {
+    color: #dc2626;
+    background: #fef2f2;
+    padding: 11px;
+    border-radius: 7px;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+/* Success messages */
+.success-message {
+    color: #15803d;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+/* Main button */
+.auth-card button {
+    width: 100%;
+    height: 47px;
+    margin-top: 8px;
+    background: #263d79;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.auth-card button:hover {
+    background: #172554;
+    transform: translateY(-1px);
+}
+
+/* Bottom link */
+.bottom-text {
+    text-align: center;
+    font-size: 14px;
+    color: #64748b;
+    margin-top: 25px;
+}
+
+.auth-card a {
+    color: #4059a5;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-card a:hover {
+    text-decoration: underline;
+}
+
+/* Dashboard */
+.dashboard-container {
+    max-width: 750px;
+    margin: 100px auto;
+    background: #ffffff;
+    padding: 45px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+.dashboard-container h1 {
+    color: #172554;
+    margin-bottom: 20px;
+}
+
+.dashboard-container p {
+    color: #64748b;
+    margin-bottom: 15px;
+}
+
+.dashboard-container button {
+    padding: 12px 25px;
+    background: #263d79;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Mobile responsive */
+@media (max-width: 500px) {
+    .auth-card {
+        padding: 28px 22px;
+    }
+
+    .auth-card h1 {
+        font-size: 25px;
+    }
+}
+
+.field-group {
+    margin-bottom: 22px;
+}
+
+.field-group label {
+    display: block;
+    margin-bottom: 9px;
+}
+
+.field-group input {
+    width: 100%;
+    height: 46px;
+}
+
+.field-group .errorlist {
+    color: #dc2626;
+    font-size: 12px;
+    margin-top: 7px;
+    list-style: none;
+}
